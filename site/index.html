@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muniscopio: cómo se comporta cada municipio de España</title>
+<meta name="description" content="Población, renta y paro de los 8.131 municipios de España, mes a mes y año a año, con un informe para cada uno.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://muniscopio.databites.tech/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/app.css">
+<script>document.documentElement.dataset.theme=new URLSearchParams(location.hash.slice(1)).get("th")||localStorage.getItem("theme")||"dark"</script>
+</head>
+<body>
+<header id="mast">
+  <a class="wordmark" href="/">Muni<i>scopio</i></a>
+  <span class="mast-tag" data-t="tag">España en movimiento</span>
+  <nav id="cats"></nav>
+  <div id="search-wrap">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg>
+    <input id="search" type="search" autocomplete="off" data-ph="search" placeholder="Busca un municipio"><kbd>/</kbd>
+    <div id="results"></div>
+  </div>
+  <div id="corner">
+    <button id="lang" type="button">EN</button>
+    <button id="theme" type="button" aria-label="Cambiar tema"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5a6.5 6.5 0 010 13z" fill="currentColor"/></svg></button>
+    <a id="help" href="/metodologia/" title="Método y fuentes">?</a>
+  </div>
+</header>
+<div id="stage">
+  <div id="map">
+    <div id="lens" hidden><svg viewBox="0 0 120 120"></svg></div>
+    <div id="tooltip"></div>
+    <section id="head">
+      <p id="kicker"></p>
+      <button id="title-btn" type="button" aria-expanded="false"><span id="title"></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      <div id="var-list" hidden></div>
+      <div id="legend"></div>
+      <details id="ext"><summary data-t="featured">Más altos y más bajos</summary><div id="featured"></div></details>
+      <p id="credit">A <a href="https://databites.tech/">databites.tech</a> project, made with ❤️ by <a href="https://www.linkedin.com/in/iamjosepferrer/">Josep Ferrer</a></p>
+    </section>
+    <div id="ruler"></div>
+  </div>
+  <aside id="detail" hidden></aside>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chroma-js/2.4.2/chroma.min.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

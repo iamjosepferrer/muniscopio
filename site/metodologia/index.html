@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Método y fuentes | Muniscopio</title>
+<meta name="description" content="De dónde sale cada cifra de Muniscopio y cómo se calcula cada indicador.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://muniscopio.databites.tech/metodologia/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/report.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Muni<i>scopio</i></a><span class="tag">España en movimiento</span><p class="credit">A <a href="https://databites.tech/">databites.tech</a> project, made with ❤️ by <a href="https://www.linkedin.com/in/iamjosepferrer/">Josep Ferrer</a></p></header>
+<main>
+<nav class="crumbs"><a href="/">Muniscopio</a></nav>
+<h1>Método y fuentes</h1>
+<p class="lead">Muniscopio muestra cómo se comporta cada municipio de España a lo largo del tiempo. Todas las cifras son oficiales, se actualizan cada mes de forma automática y ninguna se estima.</p>
+
+<section><h2>Qué es</h2>
+<p>Un mapa y un informe para cada municipio. El mapa enseña una variable cada vez, con un deslizador de años. El informe reúne la trayectoria de la población, el pulso mensual del paro, la renta, los municipios más parecidos y la posición en su provincia y en España.</p>
+<p>La unidad es siempre el municipio, identificado por su código INE de cinco cifras.</p></section>
+
+<section><h2>Fuentes</h2>
+<h3>Población</h3>
+<p>INE, Cifras oficiales de población de los municipios españoles: revisión del Padrón municipal a 1 de enero de cada año, desde 1996. No existe cifra oficial de 1997.</p>
+<h3>Paro registrado</h3>
+<p>SEPE, paro registrado por municipios, cada mes desde enero de 2006. El SEPE publica «&lt;5» cuando hay menos de cinco personas; esos meses aparecen como «&lt;5» o como huecos, sin cifra. Los ficheros publicados no incluyen todos los meses de 2013 ni de 2020.</p>
+<h3>Renta</h3>
+<p>INE, Atlas de Distribución de Renta de los Hogares, desde 2015. Son euros corrientes, sin descontar la inflación. El INE no publica la renta de todos los municipios.</p>
+<h3>Límites municipales</h3>
+<p>Instituto Geográfico Nacional, a través del paquete abierto es-atlas. Un municipio creado después de la edición de los límites puede no aparecer hasta la siguiente.</p></section>
+
+<section><h2>Cómo se calcula cada indicador</h2>
+<h3>Variación en diez años</h3>
+<p>Población del año frente a la de diez años antes, en porcentaje.</p>
+<h3>Años seguidos ganando o perdiendo población</h3>
+<p>Número de revisiones anuales consecutivas, contando hacia atrás desde la última, en las que la población ha ido en el mismo sentido. Positivo si gana, negativo si pierde.</p>
+<h3>Paro por 100 habitantes</h3>
+<p>Personas en paro registrado divididas entre la población total del Padrón, por cien. No es una tasa de paro: el denominador es toda la población y no solo la población activa, que no se publica por municipio. En el mapa se usa la media de los meses publicados de cada año.</p>
+<h3>Estacionalidad del paro</h3>
+<p>Para cada mes del año se calcula la media de los últimos cinco años completos y se expresa sobre la media anual, que vale 100. La estacionalidad es la diferencia entre el mes más alto y el más bajo. Solo se calcula cuando la media supera las 20 personas, para que el ruido de las cifras pequeñas no parezca un patrón.</p>
+<h3>Municipios similares</h3>
+<p>Los diez municipios más cercanos al comparar tamaño, densidad, variación de la población en diez años, renta por persona, paro por 100 habitantes y estacionalidad. El tamaño pesa más que el resto. Es una comparación estadística, no una clasificación oficial.</p>
+<h3>Referencias de provincia y de España</h3>
+<p>Las series de la provincia y de España son la suma de las cifras municipales publicadas.</p>
+<h3>Posición</h3>
+<p>Cada indicador se muestra como un histograma de todos los municipios de España, con el grupo del municipio en verde. El percentil (P) indica qué porcentaje de municipios tiene un valor más bajo. En la tabla, el puesto 1 corresponde al valor más alto. Solo entran los municipios con dato publicado.</p>
+<h3>Rasgos</h3>
+<p>Etiquetas automáticas que resumen el municipio, cada una ligada a un umbral: tres años o más ganando o perdiendo población, crecimiento de un 20 % o más en diez años, pérdida de un 15 % o más, estacionalidad del paro de 20 puntos (estacional) o 40 (muy estacional), renta en el 10 % más alto o más bajo, más de 100.000 o menos de 500 habitantes, y población en su máximo histórico. Se muestran como mucho cuatro.</p></section>
+
+<section><h2>Actualización</h2>
+<p>Un proceso automático descarga las fuentes cada mes, vuelve a generar el mapa y los informes y publica el resultado. Cada informe indica el periodo de sus datos y la fecha de descarga.</p></section>
+</main>
+</body>
+</html>

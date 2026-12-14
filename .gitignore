@@ -1,0 +1,8 @@
+.cache/
+dist/
+node_modules/
+.wrangler/
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
